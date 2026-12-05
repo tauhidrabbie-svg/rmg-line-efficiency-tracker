@@ -1,0 +1,4 @@
+date,line,hour,target,actual,defects,checked,downtime_minutes
+2026-12-05,Line 1,9,120,100,5,100,15
+2026-12-05,Line 1,10,120,112,4,112,5
+2026-12-05,Line 2,9,110,90,7,90,20

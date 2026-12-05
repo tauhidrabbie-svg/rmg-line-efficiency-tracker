@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>RMG Line Efficiency Tracker</title>
+<style>body{font-family:Arial,sans-serif;max-width:720px;margin:40px auto;padding:0 16px}label{display:block;margin:12px 0 4px}input{width:100%;padding:10px}button{margin-top:16px;padding:10px 16px}.result{background:#eef6ff;padding:16px;margin-top:20px;border-radius:8px}</style></head>
+<body>
+<h1>RMG Line Efficiency Tracker</h1>
+<label>Hourly target pieces</label><input id="target" type="number" value="120">
+<label>Actual output pieces</label><input id="actual" type="number" value="100">
+<label>Defects found</label><input id="defects" type="number" value="5">
+<label>Pieces checked</label><input id="checked" type="number" value="100">
+<label>Downtime minutes</label><input id="downtime" type="number" value="15">
+<button onclick="calc()">Calculate</button>
+<div class="result" id="out"></div>
+<script>
+function calc(){
+ const target=+document.getElementById('target').value||0;
+ const actual=+document.getElementById('actual').value||0;
+ const defects=+document.getElementById('defects').value||0;
+ const checked=+document.getElementById('checked').value||0;
+ const downtime=+document.getElementById('downtime').value||0;
+ const eff=target? (actual/target*100):0;
+ const dhu=checked? (defects/checked*100):0;
+ const loss=target? Math.round(target/60*downtime):0;
+ document.getElementById('out').innerHTML=`<b>Efficiency:</b> ${eff.toFixed(1)}%<br><b>DHU:</b> ${dhu.toFixed(2)}<br><b>Estimated downtime loss:</b> ${loss} pieces`;
+}
+calc();
+</script>
+</body></html>
